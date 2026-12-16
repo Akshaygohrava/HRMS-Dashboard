@@ -9,17 +9,17 @@ export const generateNextEmployeeCode = async (tx: Prisma.TransactionClient) => 
     select: { employeeCode: true },
   });
 
-  if (!latest) return 'VT-1001';
+  if (!latest) return 'EMP-1001';
 
   const match = latest.employeeCode.match(/(\d+)$/);
   const nextNum = match ? parseInt(match[1], 10) + 1 : 1001;
 
   // Ensure uniqueness even if older codes had gaps
-  let candidateCode = `VT-${nextNum}`;
+  let candidateCode = `EMP-${nextNum}`;
   let counter = nextNum;
   while (await tx.employee.findUnique({ where: { employeeCode: candidateCode } })) {
     counter += 1;
-    candidateCode = `VT-${counter}`;
+    candidateCode = `EMP-${counter}`;
   }
   return candidateCode;
 };

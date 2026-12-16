@@ -67,7 +67,7 @@ export const LoginPage: React.FC = () => {
   };
 
   const fillDemoCredentials = () => {
-    setEmail('hr@vighnotech.com');
+    setEmail('hr@hrms.com');
     setPassword('Admin@123');
     setErrors({});
     setServerError('');
@@ -81,11 +81,11 @@ export const LoginPage: React.FC = () => {
           <div>
             <div className="inline-flex items-center gap-2.5">
               <div className="h-10 w-10 rounded-xl bg-white/15 backdrop-blur-xs border border-white/20 flex items-center justify-center font-extrabold text-sm">
-                VT
+                HR
               </div>
               <div>
-                <p className="text-base font-extrabold tracking-tight">VIGHNOTECH</p>
-                <p className="text-xs text-violet-200">HRMS Enterprise Dashboard</p>
+                <p className="text-base font-extrabold tracking-tight">HRMS</p>
+                <p className="text-xs text-violet-200">Enterprise HR Dashboard</p>
               </div>
             </div>
 
@@ -147,7 +147,7 @@ export const LoginPage: React.FC = () => {
                 label="Email Address"
                 name="email"
                 type="email"
-                placeholder="hr@vighnotech.com"
+                placeholder="hr@hrms.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 error={errors.email}
@@ -185,7 +185,7 @@ export const LoginPage: React.FC = () => {
               <div className="text-xs text-slate-600">
                 <p className="font-semibold text-slate-800">Demo HR Account</p>
                 <p className="font-mono text-[11px] text-slate-500 mt-0.5">
-                  hr@vighnotech.com / Admin@123
+                  hr@hrms.com / Admin@123
                 </p>
               </div>
               <Button variant="secondary" size="sm" type="button" onClick={fillDemoCredentials}>

@@ -141,7 +141,7 @@ export const EmployeeModal: React.FC<EmployeeModalProps> = ({
             label="Email Address"
             name="email"
             type="email"
-            placeholder="aarav@vighnotech.com"
+            placeholder="aarav@hrms.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             error={errors.email}

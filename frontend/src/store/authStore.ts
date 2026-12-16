@@ -46,7 +46,7 @@ export const useAuthStore = create<AuthState>()(
       },
     }),
     {
-      name: 'vighnotech-hrms-auth',
+      name: 'hrms-auth-storage',
       partialize: (state) => ({
         user: state.user,
         token: state.token,

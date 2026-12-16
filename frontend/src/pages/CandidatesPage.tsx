@@ -163,7 +163,7 @@ export const CandidatesPage: React.FC = () => {
 
   const handleExportCsv = () => {
     exportRowsToCsv(
-      'vighnotech_candidates.csv',
+      'hrms_candidates.csv',
       ['Name', 'Email', 'Phone', 'Position', 'Department', 'Experience (Yrs)', 'Status'],
       candidates.map((c) => [
         c.fullName,

@@ -82,7 +82,7 @@ export const DashboardLayout: React.FC = () => {
   const [loggingOut, setLoggingOut] = useState(false);
 
   const pageMeta = ROUTE_TITLES[location.pathname] || {
-    title: 'Vighnotech HRMS',
+    title: 'HRMS Dashboard',
     subtitle: 'Human Resource Management Dashboard',
   };
 
@@ -108,14 +108,14 @@ export const DashboardLayout: React.FC = () => {
       <div className="flex items-center justify-between px-5 h-16 border-b border-slate-100">
         <div className="flex items-center gap-2.5">
           <div className="h-9 w-9 rounded-xl bg-[#4D007D] text-white flex items-center justify-center font-extrabold text-sm shadow-sm">
-            VT
+            HR
           </div>
           <div>
             <p className="text-sm font-extrabold text-slate-900 tracking-tight leading-none">
-              VIGHNOTECH
+              HRMS
             </p>
             <p className="text-[11px] font-semibold text-[#4D007D] mt-0.5 tracking-wide">
-              HRMS Portal
+              Admin Portal
             </p>
           </div>
         </div>

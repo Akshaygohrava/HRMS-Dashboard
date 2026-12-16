@@ -15,16 +15,16 @@ const dateOffsetIso = (daysOffset: number) => {
 const toDateObj = (iso: string) => new Date(`${iso}T00:00:00.000Z`);
 
 async function main() {
-  console.log('Seeding Vighnotech HRMS PostgreSQL database...');
+  console.log('Seeding HRMS PostgreSQL database...');
 
   // 1. Seed default HR Admin user
   const passwordHash = await bcrypt.hash('Admin@123', 12);
   await prisma.user.upsert({
-    where: { email: 'hr@vighnotech.com' },
+    where: { email: 'hr@hrms.com' },
     update: {},
     create: {
       fullName: 'Priya Sharma (HR Lead)',
-      email: 'hr@vighnotech.com',
+      email: 'hr@hrms.com',
       passwordHash,
       role: 'HR_ADMIN',
     },
@@ -33,9 +33,9 @@ async function main() {
   // 2. Seed Employees (idempotent via unique email)
   const employeeSeedData = [
     {
-      employeeCode: 'VT-1001',
+      employeeCode: 'EMP-1001',
       fullName: 'Aarav Patel',
-      email: 'aarav.patel@vighnotech.com',
+      email: 'aarav.patel@hrms.com',
       phone: '+91 98765 43210',
       position: 'Senior Full Stack Developer',
       department: 'Engineering',
@@ -45,9 +45,9 @@ async function main() {
       experience: 6,
     },
     {
-      employeeCode: 'VT-1002',
+      employeeCode: 'EMP-1002',
       fullName: 'Meera Nair',
-      email: 'meera.nair@vighnotech.com',
+      email: 'meera.nair@hrms.com',
       phone: '+91 98234 56789',
       position: 'UI/UX Design Lead',
       department: 'Design',
@@ -57,9 +57,9 @@ async function main() {
       experience: 7,
     },
     {
-      employeeCode: 'VT-1003',
+      employeeCode: 'EMP-1003',
       fullName: 'Rohan Deshmukh',
-      email: 'rohan.deshmukh@vighnotech.com',
+      email: 'rohan.deshmukh@hrms.com',
       phone: '+91 97654 32109',
       position: 'Backend Engineer',
       department: 'Engineering',
@@ -69,9 +69,9 @@ async function main() {
       experience: 3.5,
     },
     {
-      employeeCode: 'VT-1004',
+      employeeCode: 'EMP-1004',
       fullName: 'Ananya Verma',
-      email: 'ananya.verma@vighnotech.com',
+      email: 'ananya.verma@hrms.com',
       phone: '+91 99876 54321',
       position: 'Product Manager',
       department: 'Product',
@@ -81,9 +81,9 @@ async function main() {
       experience: 8,
     },
     {
-      employeeCode: 'VT-1005',
+      employeeCode: 'EMP-1005',
       fullName: 'Kabir Malhotra',
-      email: 'kabir.malhotra@vighnotech.com',
+      email: 'kabir.malhotra@hrms.com',
       phone: '+91 98111 22334',
       position: 'Frontend Developer',
       department: 'Engineering',
@@ -93,9 +93,9 @@ async function main() {
       experience: 1.5,
     },
     {
-      employeeCode: 'VT-1006',
+      employeeCode: 'EMP-1006',
       fullName: 'Sneha Kulkarni',
-      email: 'sneha.kulkarni@vighnotech.com',
+      email: 'sneha.kulkarni@hrms.com',
       phone: '+91 98450 67890',
       position: 'People Operations Specialist',
       department: 'Human Resources',
@@ -105,9 +105,9 @@ async function main() {
       experience: 4,
     },
     {
-      employeeCode: 'VT-1007',
+      employeeCode: 'EMP-1007',
       fullName: 'Vikram Singh',
-      email: 'vikram.singh@vighnotech.com',
+      email: 'vikram.singh@hrms.com',
       phone: '+91 97001 44556',
       position: 'Growth Marketing Strategist',
       department: 'Marketing',
@@ -117,9 +117,9 @@ async function main() {
       experience: 5.5,
     },
     {
-      employeeCode: 'VT-1008',
+      employeeCode: 'EMP-1008',
       fullName: 'Diya Chatterjee',
-      email: 'diya.chatterjee@vighnotech.com',
+      email: 'diya.chatterjee@hrms.com',
       phone: '+91 96321 77889',
       position: 'QA Automation Intern',
       department: 'Engineering',
@@ -233,7 +233,7 @@ async function main() {
       'Summary:',
       cand.notes,
       '',
-      'Generated sample resume PDF for Vighnotech HRMS verification.',
+      'Generated sample resume PDF for HRMS verification.',
     ]);
 
     const existingEmployee = await prisma.employee.findUnique({ where: { email: cand.email } });
@@ -342,7 +342,7 @@ async function main() {
         original: 'Kabir_Malhotra_Medical_Certificate.pdf',
         title: 'Medical Leave Certificate - Kabir Malhotra',
         lines: [
-          'Employee: Kabir Malhotra (VT-1005)',
+          'Employee: Kabir Malhotra (EMP-1005)',
           'Department: Engineering',
           'Diagnosis: Seasonal Viral Fever - 2 days bed rest advised.',
           'Issued by: City Care Clinic, Verified Document.',
@@ -353,7 +353,7 @@ async function main() {
         original: 'Vikram_Singh_Leave_Request.pdf',
         title: 'Annual Leave Supporting Document - Vikram Singh',
         lines: [
-          'Employee: Vikram Singh (VT-1007)',
+          'Employee: Vikram Singh (EMP-1007)',
           'Department: Marketing',
           'Reason: Family wedding travel & pre-approved handover checklist.',
         ],
@@ -363,7 +363,7 @@ async function main() {
         original: 'Meera_Nair_Handover_Doc.pdf',
         title: 'Leave Handover Document - Meera Nair',
         lines: [
-          'Employee: Meera Nair (VT-1002)',
+          'Employee: Meera Nair (EMP-1002)',
           'Department: Design',
           'Backup Contact: Aarav Patel for design review sign-offs.',
         ],
@@ -448,7 +448,7 @@ async function main() {
   }
 
   console.log('Seed completed successfully!');
-  console.log('Default HR Login -> Email: hr@vighnotech.com | Password: Admin@123');
+  console.log('Default HR Login -> Email: hr@hrms.com | Password: Admin@123');
 }
 
 main()

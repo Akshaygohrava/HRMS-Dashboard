@@ -11,7 +11,7 @@ const router = Router();
 router.get('/health', (_req, res) => {
   res.status(200).json({
     success: true,
-    service: 'Vighnotech HRMS API',
+    service: 'HRMS API',
     status: 'healthy',
     timestamp: new Date().toISOString(),
   });

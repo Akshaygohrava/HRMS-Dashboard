@@ -7,7 +7,7 @@ const envSchema = z.object({
   PORT: z.coerce.number().int().positive().default(5000),
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
   DATABASE_URL: z.string().min(1, 'DATABASE_URL is required'),
-  JWT_SECRET: z.string().min(16, 'JWT_SECRET must be at least 16 characters').default('vighnotech-hrms-dev-jwt-secret-key-change-me'),
+  JWT_SECRET: z.string().min(16, 'JWT_SECRET must be at least 16 characters').default('hrms-dev-jwt-secret-key-change-in-prod'),
   // Strictly enforced 2-hour HR session validity
   JWT_EXPIRES_IN: z.string().default('2h'),
   CLIENT_URL: z.string().default('http://localhost:5173'),

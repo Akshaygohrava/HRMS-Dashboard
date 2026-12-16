@@ -38,7 +38,7 @@ app.use(express.urlencoded({ extended: true, limit: '2mb' }));
 app.get('/', (_req, res) => {
   res.json({
     success: true,
-    message: 'Vighnotech HRMS API is running.',
+    message: 'HRMS API is running.',
     docs: '/api/health',
   });
 });

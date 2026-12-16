@@ -1,7 +1,7 @@
 {
-  "name": "vighnotech-hrms-backend",
+  "name": "hrms-backend",
   "version": "1.0.0",
-  "description": "Vighnotech HRMS Dashboard Backend API (Node.js, Express, PostgreSQL, Prisma)",
+  "description": "HRMS Dashboard Backend API (Node.js, Express, PostgreSQL, Prisma)",
   "main": "dist/src/server.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",

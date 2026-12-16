@@ -8,7 +8,7 @@ const startServer = async () => {
     console.log('Connected to PostgreSQL database successfully.');
 
     const server = app.listen(env.PORT, () => {
-      console.log(`Vighnotech HRMS API listening on http://localhost:${env.PORT}`);
+      console.log(`HRMS API listening on http://localhost:${env.PORT}`);
     });
 
     const shutdown = async (signal: string) => {

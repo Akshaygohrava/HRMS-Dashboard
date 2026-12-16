@@ -79,7 +79,7 @@ export const RegisterPage: React.FC = () => {
         token: data.token,
         expiresAt: data.expiresAt,
       });
-      toast.success('Account Created!', 'Welcome to Vighnotech HRMS. Your 2-hour session has started.');
+      toast.success('Account Created!', 'Welcome to HRMS. Your 2-hour session has started.');
       navigate('/dashboard', { replace: true });
     } catch (err) {
       const { message, fieldErrors } = extractApiError(err, 'Registration failed.');
@@ -104,11 +104,11 @@ export const RegisterPage: React.FC = () => {
           <div>
             <div className="inline-flex items-center gap-2.5">
               <div className="h-10 w-10 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center font-extrabold text-sm">
-                VT
+                HR
               </div>
               <div>
-                <p className="text-base font-extrabold tracking-tight">VIGHNOTECH</p>
-                <p className="text-xs text-violet-200">HRMS Enterprise Dashboard</p>
+                <p className="text-base font-extrabold tracking-tight">HRMS</p>
+                <p className="text-xs text-violet-200">Enterprise HR Dashboard</p>
               </div>
             </div>
 
@@ -160,7 +160,7 @@ export const RegisterPage: React.FC = () => {
                 label="Work Email"
                 name="email"
                 type="email"
-                placeholder="name@vighnotech.com"
+                placeholder="name@hrms.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 error={errors.email}

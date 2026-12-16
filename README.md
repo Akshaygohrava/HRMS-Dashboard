@@ -1,6 +1,6 @@
-# Vighnotech HRMS Dashboard (PERN Stack)
+# HRMS Dashboard (PERN Stack)
 
-A full-stack, responsive **Human Resource Management System (HRMS)** dashboard built for the **Vighnotech** hiring assignment using the **PERN stack (PostgreSQL, Express.js, React, Node.js)** with **TypeScript**, **Prisma ORM**, **Zustand**, **Zod**, and **Tailwind CSS**.
+A full-stack, responsive **Human Resource Management System (HRMS)** dashboard built using the **PERN stack (PostgreSQL, Express.js, React, Node.js)** with **TypeScript**, **Prisma ORM**, **Zustand**, **Zod**, and **Tailwind CSS**.
 
 ---
 
@@ -16,7 +16,7 @@ A full-stack, responsive **Human Resource Management System (HRMS)** dashboard b
 | **GitHub Repository** | `https://github.com/<your-username>/<your-repo-name>` |
 
 ### Demo HR Login Credentials (Seeded)
-- **Email:** `hr@vighnotech.com`
+- **Email:** `hr@hrms.com`
 - **Password:** `Admin@123`
 - *(You can also click **Autofill** on the Login page or create a new HR account at `/register`.)*
 
@@ -52,7 +52,7 @@ A full-stack, responsive **Human Resource Management System (HRMS)** dashboard b
    - **Select Candidate → Move to Employees**: Changing status to `Selected` (or clicking the promote action) transfers the candidate into `employees` atomically with all details and resume preserved.
    - Debounced search + Status, Position, and Department filters + CSV export.
 3. **Employee Management**
-   - Full CRUD with auto-generated employee codes (`VT-1001`, etc.).
+   - Full CRUD with auto-generated employee codes (`EMP-1001`, etc.).
    - Inline & modal **Role Assignment** (`Intern`, `Junior`, `Full Time`, `Senior`, `Team Lead`, `Manager`).
    - Debounced search + Department, Role, Position, and Status filters + CSV export.
 4. **Attendance Management**
@@ -147,17 +147,17 @@ erDiagram
 ### Step 1: Database Setup (Choose One Option)
 
 #### Option A — Local PostgreSQL (Already Installed on Windows/macOS/Linux)
-1. Open **pgAdmin 4** or `psql` and create a database named `vighnotech_hrms`:
+1. Open **pgAdmin 4** or `psql` and create a database named `hrms_db`:
    ```sql
-   CREATE DATABASE vighnotech_hrms;
+   CREATE DATABASE hrms_db;
    ```
    Or via Windows PowerShell (`psql`):
    ```powershell
-   & "C:\Program Files\PostgreSQL\18\bin\createdb.exe" -U postgres -h localhost -p 5432 vighnotech_hrms
+   & "C:\Program Files\PostgreSQL\18\bin\createdb.exe" -U postgres -h localhost -p 5432 hrms_db
    ```
 2. Your connection string will look like:
    ```env
-   DATABASE_URL="postgresql://postgres:YOUR_PASSWORD@localhost:5432/vighnotech_hrms?schema=public"
+   DATABASE_URL="postgresql://postgres:YOUR_PASSWORD@localhost:5432/hrms_db?schema=public"
    ```
 
 #### Option B — Docker Compose (Zero-Config Local PostgreSQL)
@@ -165,9 +165,9 @@ Run from the project root directory:
 ```bash
 docker compose up -d
 ```
-This starts PostgreSQL 16 on `localhost:5432` with user `postgres`, password `postgres`, and database `vighnotech_hrms`:
+This starts PostgreSQL 16 on `localhost:5432` with user `postgres`, password `postgres`, and database `hrms_db`:
 ```env
-DATABASE_URL="postgresql://postgres:postgres@localhost:5432/vighnotech_hrms?schema=public"
+DATABASE_URL="postgresql://postgres:postgres@localhost:5432/hrms_db?schema=public"
 ```
 
 #### Option C — Free Cloud PostgreSQL (Neon / Supabase / Render)
@@ -194,7 +194,7 @@ DATABASE_URL="postgresql://postgres:postgres@localhost:5432/vighnotech_hrms?sche
    ```env
    PORT=5000
    NODE_ENV=development
-   DATABASE_URL="postgresql://postgres:YOUR_PASSWORD@localhost:5432/vighnotech_hrms?schema=public"
+   DATABASE_URL="postgresql://postgres:YOUR_PASSWORD@localhost:5432/hrms_db?schema=public"
    JWT_SECRET="replace-with-a-strong-random-secret-at-least-32-chars"
    JWT_EXPIRES_IN="2h"
    CLIENT_URL="http://localhost:5173"
@@ -287,7 +287,7 @@ This repository includes [`render.yaml`](./render.yaml) which provisions both th
 2. Log in to [Render](https://dashboard.render.com) → click **New +** → **Blueprint**.
 3. Connect your GitHub repository. Render reads `render.yaml` automatically.
 4. When prompted for `CLIENT_URL`, enter your Vercel URL (or `http://localhost:5173` temporarily, then update it after Part 2).
-5. Click **Apply**. Once deployed, copy your backend URL (e.g. `https://vighnotech-hrms-api.onrender.com`) and verify `https://vighnotech-hrms-api.onrender.com/api/health`.
+5. Click **Apply**. Once deployed, copy your backend URL (e.g. `https://hrms-api.onrender.com`) and verify `https://hrms-api.onrender.com/api/health`.
 
 #### Method 2 — Manual Render Setup
 1. **Create Database**: New → **PostgreSQL** → Free plan → copy the **Internal Database URL**.
@@ -316,14 +316,14 @@ This repository includes [`render.yaml`](./render.yaml) which provisions both th
 3. Add **Environment Variable**:
    - `VITE_API_URL` = `https://your-render-backend.onrender.com/api`
 4. Click **Deploy**. (`frontend/vercel.json` is already configured for React Router SPA rewrites.)
-5. **Final Step**: Copy your deployed Vercel URL (e.g. `https://vighnotech-hrms.vercel.app`), go back to Render → Backend Service → **Environment**, set `CLIENT_URL` to your exact Vercel URL (no trailing slash), and save to trigger a quick redeploy.
+5. **Final Step**: Copy your deployed Vercel URL (e.g. `https://hrms-dashboard.vercel.app`), go back to Render → Backend Service → **Environment**, set `CLIENT_URL` to your exact Vercel URL (no trailing slash), and save to trigger a quick redeploy.
 6. Paste both live URLs into the **Live Links** table at the top of this README!
 
 ---
 
 ## Feature Walkthrough for Evaluators
 
-1. **Login & 2-Hour Session Timer**: Sign in with `hr@vighnotech.com` / `Admin@123`. Observe the live `01:59:xx` countdown badge in the top bar and sidebar; if the token expires (or receives `401`), the app automatically logs out and redirects to `/login` with an expiration notice.
+1. **Login & 2-Hour Session Timer**: Sign in with `hr@hrms.com` / `Admin@123`. Observe the live `01:59:xx` countdown badge in the top bar and sidebar; if the token expires (or receives `401`), the app automatically logs out and redirects to `/login` with an expiration notice.
 2. **Candidates → Select → Employees**: Go to **Candidates**, test search/filters, click **PDF** to download a candidate's resume, then change any candidate's status to **Selected (Move to Employees)** → confirm in the modal → notice they disappear from Candidates and appear in **Employees** with all details and resume intact.
 3. **Employees**: Filter by Department, Role, Position, or Status, change an employee's role inline, or add/edit/delete employees.
 4. **Attendance**: Select a date (defaults to Today), type a task inline and click Save (or press `Enter`), change attendance status, and filter by status/department/role.
@@ -425,12 +425,12 @@ Assignment/
    ```bash
    git init
    git add .
-   git commit -m "feat: complete Vighnotech HRMS PERN dashboard"
+   git commit -m "feat: complete HRMS PERN dashboard"
    git branch -M main
    git remote add origin https://github.com/<your-username>/<your-repo-name>.git
    git push -u origin main
    ```
 2. To create a clean submission ZIP (excluding `node_modules` and `dist`):
    ```bash
-   git archive --format=zip --output=vighnotech-hrms-assignment.zip HEAD
+   git archive --format=zip --output=hrms-dashboard.zip HEAD
    ```

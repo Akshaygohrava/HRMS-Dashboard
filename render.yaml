@@ -1,12 +1,12 @@
 databases:
-  - name: vighnotech-hrms-db
+  - name: hrms-db
     plan: free
-    databaseName: vighnotech_hrms
+    databaseName: hrms_db
     user: hrms_user
 
 services:
   - type: web
-    name: vighnotech-hrms-api
+    name: hrms-api
     runtime: node
     plan: free
     rootDir: backend
@@ -17,7 +17,7 @@ services:
         value: production
       - key: DATABASE_URL
         fromDatabase:
-          name: vighnotech-hrms-db
+          name: hrms-db
           property: connectionString
       - key: JWT_SECRET
         generateValue: true
