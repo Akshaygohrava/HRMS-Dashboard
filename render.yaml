@@ -1,0 +1,27 @@
+databases:
+  - name: vighnotech-hrms-db
+    plan: free
+    databaseName: vighnotech_hrms
+    user: hrms_user
+
+services:
+  - type: web
+    name: vighnotech-hrms-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci && npx prisma generate && npm run build
+    startCommand: npx prisma db push && npm run prisma:seed && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: vighnotech-hrms-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 2h
+      - key: CLIENT_URL
+        sync: false

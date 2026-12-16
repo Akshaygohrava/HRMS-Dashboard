@@ -1,0 +1,159 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum CandidateStatus {
+  NEW
+  SCHEDULED
+  ONGOING
+  SELECTED
+  REJECTED
+}
+
+enum EmployeeRole {
+  INTERN
+  JUNIOR
+  FULL_TIME
+  SENIOR
+  TEAM_LEAD
+  MANAGER
+}
+
+enum EmployeeStatus {
+  ACTIVE
+  ON_LEAVE
+  INACTIVE
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  MEDICAL_LEAVE
+  WORK_FROM_HOME
+  HALF_DAY
+}
+
+enum LeaveType {
+  CASUAL
+  SICK
+  ANNUAL
+  MATERNITY
+  PATERNITY
+  UNPAID
+}
+
+enum LeaveStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model User {
+  id           String   @id @default(uuid())
+  fullName     String   @map("full_name")
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  role         String   @default("HR_ADMIN")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+model Candidate {
+  id                 String          @id @default(uuid())
+  fullName           String          @map("full_name")
+  email              String          @unique
+  phone              String
+  position           String
+  department         String          @default("Engineering")
+  experience         Float           @default(0)
+  status             CandidateStatus @default(NEW)
+  resumePath         String?         @map("resume_path")
+  resumeOriginalName String?         @map("resume_original_name")
+  notes              String?
+  createdAt          DateTime        @default(now()) @map("created_at")
+  updatedAt          DateTime        @updatedAt @map("updated_at")
+
+  @@index([status])
+  @@index([position])
+  @@index([department])
+  @@index([fullName])
+  @@map("candidates")
+}
+
+model Employee {
+  id                 String         @id @default(uuid())
+  employeeCode       String         @unique @map("employee_code")
+  fullName           String         @map("full_name")
+  email              String         @unique
+  phone              String
+  position           String
+  department         String
+  role               EmployeeRole   @default(FULL_TIME)
+  status             EmployeeStatus @default(ACTIVE)
+  dateOfJoining      DateTime       @default(now()) @map("date_of_joining") @db.Date
+  experience         Float          @default(0)
+  resumePath         String?        @map("resume_path")
+  resumeOriginalName String?        @map("resume_original_name")
+  sourceCandidateId  String?        @unique @map("source_candidate_id")
+  createdAt          DateTime       @default(now()) @map("created_at")
+  updatedAt          DateTime       @updatedAt @map("updated_at")
+
+  attendances Attendance[]
+  leaves      LeaveRequest[]
+
+  @@index([department])
+  @@index([role])
+  @@index([status])
+  @@index([position])
+  @@index([fullName])
+  @@map("employees")
+}
+
+model Attendance {
+  id          String           @id @default(uuid())
+  employeeId  String           @map("employee_id")
+  date        DateTime         @db.Date
+  status      AttendanceStatus @default(PRESENT)
+  task        String           @default("")
+  checkInTime String?          @map("check_in_time")
+  notes       String?
+  createdAt   DateTime         @default(now()) @map("created_at")
+  updatedAt   DateTime         @updatedAt @map("updated_at")
+
+  employee Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@unique([employeeId, date])
+  @@index([date])
+  @@index([status])
+  @@map("attendances")
+}
+
+model LeaveRequest {
+  id                   String      @id @default(uuid())
+  employeeId           String      @map("employee_id")
+  leaveType            LeaveType   @default(CASUAL) @map("leave_type")
+  startDate            DateTime    @map("start_date") @db.Date
+  endDate              DateTime    @map("end_date") @db.Date
+  reason               String
+  status               LeaveStatus @default(PENDING)
+  documentPath         String?     @map("document_path")
+  documentOriginalName String?     @map("document_original_name")
+  documentMimeType     String?     @map("document_mime_type")
+  reviewedAt           DateTime?   @map("reviewed_at")
+  createdAt            DateTime    @default(now()) @map("created_at")
+  updatedAt            DateTime    @updatedAt @map("updated_at")
+
+  employee Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+  @@index([startDate, endDate])
+  @@index([employeeId])
+  @@map("leave_requests")
+}

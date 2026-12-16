@@ -1,0 +1,15 @@
+{
+  "name": "vighnotech-hrms-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vighnotech HRMS Dashboard - PERN Stack (PostgreSQL, Express, React, Node.js)",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:backend": "npm --prefix backend run build",
+    "build:frontend": "npm --prefix frontend run build",
+    "build": "npm run build:backend && npm run build:frontend",
+    "db:setup": "npm --prefix backend run db:setup"
+  }
+}
