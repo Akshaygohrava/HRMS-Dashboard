@@ -315,7 +315,7 @@ This repository includes [`render.yaml`](./render.yaml) which provisions both th
    - **Output Directory**: `dist`
 3. Add **Environment Variable**:
    - `VITE_API_URL` = `https://hrms-backend-9zic.onrender.com/api`
-4. Click **Deploy**. (`frontend/vercel.json` is already configured for React Router SPA rewrites.)
+4. Click **Deploy**. (`frontend/vercel.json` proxies `/api/*` requests to Render and includes React Router SPA rewrites.)
 5. **Final Step**: Set Render → Backend Service → **Environment** `CLIENT_URL` to `https://hrms-dashboard-kappa.vercel.app` (no trailing slash), and save to trigger a quick redeploy.
 6. Paste both live URLs into the **Live Links** table at the top of this README!
 
