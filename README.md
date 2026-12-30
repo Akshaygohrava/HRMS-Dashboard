@@ -6,13 +6,11 @@ A full-stack, responsive **Human Resource Management System (HRMS)** dashboard b
 
 ## Live Links & Submission Info
 
-> Update the placeholders below once you deploy to Vercel and Render.
-
 | Resource | Link |
 | :--- | :--- |
-| **Live Frontend (Vercel)** | `https://your-hrms-frontend.vercel.app` |
-| **Live Backend API (Render)** | `https://your-hrms-backend.onrender.com` |
-| **Backend Health Check** | `https://your-hrms-backend.onrender.com/api/health` |
+| **Live Frontend (Vercel)** | `https://hrms-dashboard-kappa.vercel.app` |
+| **Live Backend API (Render)** | `https://hrms-backend-9zic.onrender.com` |
+| **Backend Health Check** | `https://hrms-backend-9zic.onrender.com/api/health` |
 | **GitHub Repository** | `https://github.com/<your-username>/<your-repo-name>` |
 
 ### Demo HR Login Credentials (Seeded)
@@ -234,8 +232,9 @@ DATABASE_URL="postgresql://postgres:postgres@localhost:5432/hrms_db?schema=publi
 
 2. Verify `frontend/.env`:
    ```env
-   VITE_API_URL=http://localhost:5000/api
+   VITE_API_URL=https://hrms-backend-9zic.onrender.com/api
    ```
+   Use `http://localhost:5000/api` instead when running the backend locally.
 
 3. Install dependencies and start the Vite dev server:
    ```bash
@@ -315,9 +314,9 @@ This repository includes [`render.yaml`](./render.yaml) which provisions both th
    - **Build Command**: `npm run build`
    - **Output Directory**: `dist`
 3. Add **Environment Variable**:
-   - `VITE_API_URL` = `https://your-render-backend.onrender.com/api`
+   - `VITE_API_URL` = `https://hrms-backend-9zic.onrender.com/api`
 4. Click **Deploy**. (`frontend/vercel.json` is already configured for React Router SPA rewrites.)
-5. **Final Step**: Copy your deployed Vercel URL (e.g. `https://hrms-dashboard.vercel.app`), go back to Render → Backend Service → **Environment**, set `CLIENT_URL` to your exact Vercel URL (no trailing slash), and save to trigger a quick redeploy.
+5. **Final Step**: Set Render → Backend Service → **Environment** `CLIENT_URL` to `https://hrms-dashboard-kappa.vercel.app` (no trailing slash), and save to trigger a quick redeploy.
 6. Paste both live URLs into the **Live Links** table at the top of this README!
 
 ---
