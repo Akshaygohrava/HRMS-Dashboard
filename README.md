@@ -282,7 +282,7 @@ npm run build            # Build both backend (tsc) and frontend (vite build)
 ### Part 1: Deploy Backend + PostgreSQL on Render
 
 #### Method 1 — One-Click Blueprint (Recommended)
-This repository includes [`render.yaml`](./render.yaml) which provisions both the **free PostgreSQL database** and the **Node.js Web Service** automatically:
+This repository includes [`render.yaml`](./render.yaml) which provisions both the **free PostgreSQL database** and the **Docker-based backend Web Service** automatically:
 1. Push your repository to GitHub.
 2. Log in to [Render](https://dashboard.render.com) → click **New +** → **Blueprint**.
 3. Connect your GitHub repository. Render reads `render.yaml` automatically.
@@ -293,8 +293,9 @@ This repository includes [`render.yaml`](./render.yaml) which provisions both th
 1. **Create Database**: New → **PostgreSQL** → Free plan → copy the **Internal Database URL**.
 2. **Create Web Service**: New → **Web Service** → connect your GitHub repo:
    - **Root Directory**: `backend`
-   - **Build Command**: `npm ci && npx prisma generate && npm run build`
-   - **Start Command**: `npx prisma db push && npm run prisma:seed && npm start`
+   - **Runtime**: Docker
+   - **Dockerfile Path**: `./Dockerfile`
+   - **Docker Build Context Directory**: `.`
    - **Environment Variables**:
      - `NODE_ENV` = `production`
      - `DATABASE_URL` = *(paste Internal Database URL)*
@@ -376,6 +377,8 @@ Assignment/
 ├── render.yaml                   # Render blueprint (PostgreSQL + Backend API)
 ├── README.md
 ├── backend/
+│   ├── Dockerfile                  # Backend image for local Docker / Render
+│   ├── .dockerignore
 │   ├── .env.example
 │   ├── prisma/
 │   │   ├── schema.prisma         # PostgreSQL schema, enums, relations & indexes

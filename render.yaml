@@ -7,11 +7,12 @@ databases:
 services:
   - type: web
     name: hrms-api
-    runtime: node
+    runtime: docker
     plan: free
     rootDir: backend
-    buildCommand: npm ci && npx prisma generate && npm run build
-    startCommand: npx prisma db push && npm run prisma:seed && npm start
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
         value: production
